@@ -144,7 +144,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
               <div className="rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-3 shadow-[var(--shadow-card)] transition-all duration-300 group-hover:shadow-[var(--shadow-lift)] group-hover:-translate-y-1">
                 <div className="relative aspect-[820/1040] rounded-xl overflow-hidden bg-[var(--surface-alt)]">
-                  <video
+                  {/* <video
                     src="/assets/avatar.mp4"
                     poster="/assets/avatar-poster.jpg"
                     autoPlay
@@ -153,15 +153,18 @@ export function Hero({ onOpenResume }: HeroProps) {
                     playsInline
                     aria-label="Animated video portrait of Nandita Panchal waving hello"
                     className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--bg)]/88 backdrop-blur-md border border-[var(--line)]">
+                  /> */}
+                  <img src="/profile_photo.webp"
+                    aria-label="Animated video portrait of Nandita Panchal waving hello"
+                    className="w-full h-full object-cover" />
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[var(--bg)]/88 backdrop-blur-md border border-[var(--line)] w-fit">
                     <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-medium text-[var(--ink)]">
                       <span className="w-2 h-2 rounded-full bg-[var(--accent-2)]" />
                       hey, it&apos;s Nandita
                     </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">
-                      GET · Wipro
-                    </span>
+                    {/* <span className="font-mono-tech text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">
+                      Wipro
+                    </span> */}
                   </div>
                 </div>
 
