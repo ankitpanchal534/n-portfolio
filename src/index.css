@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #f6f3ec;
+  --bg-elevated: #fcfaf5;
+  --surface: #ffffff;
+  --surface-alt: #ede9de;
+  --ink: #161614;
+  --ink-muted: #55534c;
+  --ink-faint: #868277;
+  --line: rgba(22, 22, 20, 0.09);
+  --line-strong: rgba(22, 22, 20, 0.2);
+  --accent: #c2512a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(194, 81, 42, 0.1);
+  --accent-2: #176973;
+  --accent-2-soft: rgba(23, 105, 115, 0.1);
+  --glow-1: rgba(194, 81, 42, 0.11);
+  --glow-2: rgba(23, 105, 115, 0.1);
+  --shadow-card: 0 20px 44px -24px rgba(22, 22, 20, 0.16);
+  --shadow-lift: 0 26px 56px -22px rgba(22, 22, 20, 0.22);
+}
+
+[data-theme="dark"] {
+  --bg: #0e1015;
+  --bg-elevated: #14171f;
+  --surface: #181c26;
+  --surface-alt: #202533;
+  --ink: #f1eee7;
+  --ink-muted: #a3a8b5;
+  --ink-faint: #6f7685;
+  --line: rgba(241, 238, 231, 0.08);
+  --line-strong: rgba(241, 238, 231, 0.18);
+  --accent: #e88d58;
+  --accent-ink: #0e1015;
+  --accent-soft: rgba(232, 141, 88, 0.14);
+  --accent-2: #57c5d0;
+  --accent-2-soft: rgba(87, 197, 208, 0.12);
+  --glow-1: rgba(232, 141, 88, 0.12);
+  --glow-2: rgba(87, 197, 208, 0.11);
+  --shadow-card: 0 24px 52px -24px rgba(0, 0, 0, 0.65);
+  --shadow-lift: 0 32px 64px -22px rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle architectural paper dot field */
+.paper-grain {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Soft editorial ambient wash */
+.hero-ambient {
+  background:
+    radial-gradient(600px 380px at 14% 18%, var(--glow-1), transparent 70%),
+    radial-gradient(520px 380px at 84% 24%, var(--glow-2), transparent 70%);
+}
+
+/* Scroll reveal utility */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styling for Resume Modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
